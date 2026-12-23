@@ -102,12 +102,95 @@
             </a>
           </div>
 
-          <nav class="nav-links exact-agileap-nav" id="main-nav">
-            <a href="#pricing" id="nav-pricing">Pricing</a>
-            <a href="#invoicenow" id="nav-invoicenow">InvoiceNow</a>
-            <a href="#news" id="nav-news">News</a>
-            <a href="#foc-package" id="nav-foc">GST InvoiceNow FOC Package</a>
-            <a href="#faq" id="nav-faq">FAQ</a>
+          <nav class="nav-links exact-agileap-nav" id="main-nav" aria-label="Primary Navigation">
+            <!-- 1. Solutions Dropdown -->
+            <div class="nav-dropdown" data-dropdown="solutions">
+              <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                <span>Solutions</span>
+                <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="nav-dropdown-menu" role="menu">
+                <a href="#agileap-platform" class="nav-dropdown-item" role="menuitem" id="nav-platform">
+                  <span class="nav-dd-icon"><iconify-icon icon="lucide:layers" width="16" height="16"></iconify-icon></span>
+                  <span class="nav-dd-copy">
+                    <strong>AgileAP Platform</strong>
+                    <small>End-to-end AP &amp; AR automation</small>
+                  </span>
+                </a>
+                <a href="#enterprise-erp-integration" class="nav-dropdown-item" role="menuitem" id="nav-erp">
+                  <span class="nav-dd-icon"><iconify-icon icon="lucide:network" width="16" height="16"></iconify-icon></span>
+                  <span class="nav-dd-copy">
+                    <strong>Enterprise ERP Integration</strong>
+                    <small>Connect SAP, Oracle, IFS &amp; Dynamics 365</small>
+                  </span>
+                </a>
+                <a href="#invoicenow-api" class="nav-dropdown-item" role="menuitem" id="nav-api">
+                  <span class="nav-dd-icon"><iconify-icon icon="lucide:code-2" width="16" height="16"></iconify-icon></span>
+                  <span class="nav-dd-copy">
+                    <strong>InvoiceNow API-as-a-Service</strong>
+                    <small>Direct Peppol &amp; IRAS GST API layer</small>
+                  </span>
+                </a>
+                <a href="#ai-finance-automation" class="nav-dropdown-item" role="menuitem" id="nav-ai">
+                  <span class="nav-dd-icon"><iconify-icon icon="lucide:sparkles" width="16" height="16"></iconify-icon></span>
+                  <span class="nav-dd-copy">
+                    <strong>AI-Powered Finance Automation</strong>
+                    <small>OCR, 3-way matching, AI assistant &amp; workflows</small>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 2. InvoiceNow & GST InvoiceNow Dropdown -->
+            <div class="nav-dropdown" data-dropdown="invoicenow">
+              <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                <span>InvoiceNow &amp; GST InvoiceNow</span>
+                <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="nav-dropdown-menu" role="menu">
+                <a href="#invoicenow" class="nav-dropdown-item" role="menuitem" id="nav-invoicenow">
+                  <span class="nav-dd-icon"><iconify-icon icon="lucide:file-check-2" width="16" height="16"></iconify-icon></span>
+                  <span class="nav-dd-copy">
+                    <strong>What's InvoiceNow?</strong>
+                    <small>Peppol e-invoicing &amp; GST mandate overview</small>
+                  </span>
+                </a>
+                <a href="#foc-package" class="nav-dropdown-item" role="menuitem" id="nav-foc">
+                  <span class="nav-dd-icon"><iconify-icon icon="lucide:gift" width="16" height="16"></iconify-icon></span>
+                  <span class="nav-dd-copy">
+                    <strong>GST InvoiceNow FOC Package</strong>
+                    <small>Free until 31 March 2031 for eligible businesses</small>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 3. Resources Dropdown -->
+            <div class="nav-dropdown" data-dropdown="resources">
+              <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                <span>Resources</span>
+                <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="nav-dropdown-menu" role="menu">
+                <a href="#news" class="nav-dropdown-item" role="menuitem" id="nav-news">
+                  <span class="nav-dd-icon"><iconify-icon icon="lucide:newspaper" width="16" height="16"></iconify-icon></span>
+                  <span class="nav-dd-copy">
+                    <strong>News &amp; Articles</strong>
+                    <small>Updates, guides, grants &amp; events</small>
+                  </span>
+                </a>
+                <a href="#faq" class="nav-dropdown-item" role="menuitem" id="nav-faq">
+                  <span class="nav-dd-icon"><iconify-icon icon="lucide:help-circle" width="16" height="16"></iconify-icon></span>
+                  <span class="nav-dd-copy">
+                    <strong>FAQs</strong>
+                    <small>Common questions on InvoiceNow &amp; AgileAP</small>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 4. Pricing (Direct Link) -->
+            <a href="#pricing" id="nav-pricing" class="nav-top-link">Pricing</a>
             
             <!-- Mobile-only CTA Buttons in Nav Menu -->
             <div class="mobile-nav-cta">
@@ -139,13 +222,35 @@
 
             <!-- Subtitle -->
             <p class="sincra-hero-sub">
-              Streamline Accounts Payable and Accounts Receivable with intelligent invoice processing, automated matching, approvals, reconciliation and e-invoicing—all in one connected platform.
+              Streamline Accounts Payable and Accounts Receivable with intelligent invoice processing, automated matching and approvals. Connect your existing ERP to the InvoiceNow/Peppol network and comply with GST InvoiceNow requirements through AgileAP's flexible integration solutions.
             </p>
 
             <!-- Primary Action CTAs -->
             <div class="sincra-hero-ctas">
               <a href="#cta-banner" class="btn-sincra-primary">Start Free Trial</a>
-              <a href="#hero" class="btn-sincra-secondary">Request a Demo</a>
+              <a href="#contact" class="btn-sincra-secondary">Request a Demo</a>
+            </div>
+
+            <!-- Prominent Accreditation & Compliance Logos Bar (IMDA, MDEC, MyInvois, InvoiceNow) -->
+            <div class="hero-accreditation-strip" id="hero-accreditation-strip" aria-label="Accredited and Compliant With">
+              <span class="accred-strip-label">Accredited &amp; Compliant With</span>
+              <div class="accred-logos-grid">
+                <div class="accred-logo-badge" title="Infocomm Media Development Authority (IMDA)">
+                  <img src="/imda-logo.png" alt="IMDA - Infocomm Media Development Authority" class="accred-logo-img accred-imda-img" />
+                </div>
+
+                <div class="accred-logo-badge" title="Malaysia Digital Economy Corporation (MDEC)">
+                  <img src="/mdec-logo.png" alt="MDEC - Malaysia Digital Economy Corporation" class="accred-logo-img accred-mdec-img" />
+                </div>
+
+                <div class="accred-logo-badge" title="LHDN MyInvois e-Invoice System">
+                  <img src="/myinvois-logo.png" alt="MyInvois" class="accred-logo-img accred-myinvois-img" />
+                </div>
+
+                <div class="accred-logo-badge" title="InvoiceNow Singapore">
+                  <img src="/invoicenow-logo.png" alt="InvoiceNow" class="accred-logo-img accred-invoicenow-img" />
+                </div>
+              </div>
             </div>
 
             <!-- Intro Badge Showcase (Displayed strictly when Dashboard is at Center) -->
@@ -371,7 +476,10 @@
           <div class="trust-strip-container">
             
             <!-- Centered Header -->
-            <h3 class="trust-strip-title">Global E-Invoicing Compliance & Seamless ERP Integrations</h3>
+            <h3 class="trust-strip-title">Global E-Invoicing Compliance &amp; Seamless ERP Integrations</h3>
+            <p class="trust-strip-desc">
+              Connect your existing business systems to the InvoiceNow/Peppol network with AgileAP. With experience integrating multiple ERP platforms and supporting e-invoicing requirements across different countries, we help businesses simplify compliance and exchange e-invoices seamlessly across borders.
+            </p>
             
             <!-- Row 1: ERP Logos Strip (Centered Clean Line) -->
             <div class="trust-logos-row">
@@ -390,95 +498,173 @@
               <div class="trust-logo-item" title="IFS">
                 <img src="/IFS_logo_2021.png" alt="IFS" class="trust-logo-img ifs-logo" />
               </div>
-              <div class="trust-logo-item" title="QuickBooks">
-                <img src="/quickbook.webp" alt="QuickBooks" class="trust-logo-img qb-logo" />
+            </div>
+
+            <!-- Row 2: Compliance Badges (3 on top row, 2 centered on bottom row) -->
+            <div class="trust-badges-stack">
+              <div class="trust-badges-row">
+                <!-- Singapore -->
+                <div class="trust-badge-item">
+                  <span class="badge-country-name">
+                    <svg width="20" height="14" viewBox="0 0 28 19" fill="none" class="trust-flag">
+                      <rect width="28" height="19" rx="2" fill="#FFFFFF"/>
+                      <path d="M0 2C0 0.895431 0.895431 0 2 0H26C27.1046 0 28 0.895431 28 2V9.5H0V2Z" fill="#ED2939"/>
+                      <path d="M6.2 2.5C5.1 3.2 4.4 4.4 4.4 5.8C4.4 7.2 5.1 8.4 6.2 9.1C4.9 9.1 3.8 8.0 3.8 6.6C3.8 5.2 4.9 4.1 6.2 2.5Z" fill="white"/>
+                      <circle cx="7.2" cy="4.2" r="0.55" fill="white"/>
+                      <circle cx="8.4" cy="5.2" r="0.55" fill="white"/>
+                      <circle cx="8.1" cy="6.6" r="0.55" fill="white"/>
+                      <circle cx="6.7" cy="6.6" r="0.55" fill="white"/>
+                      <circle cx="6.4" cy="5.2" r="0.55" fill="white"/>
+                    </svg>
+                    Singapore
+                  </span>
+                  <span class="trust-rating-pill">InvoiceNow / Peppol</span>
+                </div>
+
+                <div class="trust-divider"></div>
+
+                <!-- Malaysia -->
+                <div class="trust-badge-item">
+                  <span class="badge-country-name">
+                    <svg width="20" height="14" viewBox="0 0 28 19" fill="none" class="trust-flag">
+                      <rect width="28" height="19" rx="2" fill="#FFFFFF"/>
+                      <rect y="0" width="28" height="1.36" fill="#CC0000"/>
+                      <rect y="2.71" width="28" height="1.36" fill="#CC0000"/>
+                      <rect y="5.43" width="28" height="1.36" fill="#CC0000"/>
+                      <rect y="8.14" width="28" height="1.36" fill="#CC0000"/>
+                      <rect y="10.86" width="28" height="1.36" fill="#CC0000"/>
+                      <rect y="13.57" width="28" height="1.36" fill="#CC0000"/>
+                      <rect y="16.29" width="28" height="2.71" fill="#CC0000"/>
+                      <rect width="14" height="10.86" fill="#000066"/>
+                      <path d="M6.5 2.2C5.2 2.8 4.4 4.1 4.4 5.6C4.4 7.1 5.2 8.4 6.5 9C5.3 9 4 7.8 4 6.3C4 4.8 5.3 3.6 6.5 2.2Z" fill="#FFCC00"/>
+                      <polygon points="9.5,3.8 9.9,4.8 10.9,4.4 10.3,5.3 11.2,5.9 10.1,6.2 10.4,7.3 9.5,6.6 8.6,7.3 8.9,6.2 7.8,5.9 8.7,5.3 8.1,4.4 9.1,4.8" fill="#FFCC00"/>
+                    </svg>
+                    Malaysia
+                  </span>
+                  <span class="trust-rating-pill">MyInvois System</span>
+                </div>
+
+                <div class="trust-divider"></div>
+
+                <!-- Europe -->
+                <div class="trust-badge-item">
+                  <span class="badge-country-name">
+                    <svg width="20" height="14" viewBox="0 0 28 19" fill="none" class="trust-flag">
+                      <rect width="28" height="19" rx="2" fill="#003399"/>
+                      <g fill="#FFCC00">
+                        <circle cx="14" cy="4.2" r="0.65"/>
+                        <circle cx="17.6" cy="5.1" r="0.65"/>
+                        <circle cx="19.8" cy="7.3" r="0.65"/>
+                        <circle cx="20.6" cy="10.9" r="0.65"/>
+                        <circle cx="19.8" cy="14.5" r="0.65"/>
+                        <circle cx="17.6" cy="16.7" r="0.65"/>
+                        <circle cx="14" cy="17.6" r="0.65"/>
+                        <circle cx="10.4" cy="16.7" r="0.65"/>
+                        <circle cx="8.2" cy="14.5" r="0.65"/>
+                        <circle cx="7.4" cy="10.9" r="0.65"/>
+                        <circle cx="8.2" cy="7.3" r="0.65"/>
+                        <circle cx="10.4" cy="5.1" r="0.65"/>
+                      </g>
+                    </svg>
+                    Europe
+                  </span>
+                  <span class="trust-rating-pill">Peppol / EN 16931</span>
+                </div>
+              </div>
+
+              <div class="trust-badges-row">
+                <!-- UAE -->
+                <div class="trust-badge-item">
+                  <span class="badge-country-name">
+                    <svg width="20" height="14" viewBox="0 0 28 19" fill="none" class="trust-flag">
+                      <clipPath id="uaeFlagClip">
+                        <rect width="28" height="19" rx="2"/>
+                      </clipPath>
+                      <g clip-path="url(#uaeFlagClip)">
+                        <rect x="7.5" y="0" width="20.5" height="6.33" fill="#00732F"/>
+                        <rect x="7.5" y="6.33" width="20.5" height="6.34" fill="#FFFFFF"/>
+                        <rect x="7.5" y="12.67" width="20.5" height="6.33" fill="#000000"/>
+                        <rect x="0" y="0" width="7.5" height="19" fill="#FF0000"/>
+                      </g>
+                    </svg>
+                    UAE
+                  </span>
+                  <span class="trust-rating-pill">e-Invoicing</span>
+                </div>
+
+                <div class="trust-divider"></div>
+
+                <!-- Worldwide -->
+                <div class="trust-badge-item">
+                  <span class="badge-country-name">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    Global Hub
+                  </span>
+                  <span class="trust-rating-pill">Worldwide Standards</span>
+                </div>
               </div>
             </div>
 
-            <!-- Row 2: Compliance Badges Row (Centered, divided by vertical lines like reference image) -->
-            <div class="trust-badges-row">
-              
-              <!-- Singapore -->
-              <div class="trust-badge-item">
-                <span class="badge-country-name">
-                  <svg width="20" height="14" viewBox="0 0 28 19" fill="none" class="trust-flag">
-                    <rect width="28" height="19" rx="2" fill="#FFFFFF"/>
-                    <path d="M0 2C0 0.895431 0.895431 0 2 0H26C27.1046 0 28 0.895431 28 2V9.5H0V2Z" fill="#ED2939"/>
-                    <path d="M6.2 2.5C5.1 3.2 4.4 4.4 4.4 5.8C4.4 7.2 5.1 8.4 6.2 9.1C4.9 9.1 3.8 8.0 3.8 6.6C3.8 5.2 4.9 4.1 6.2 2.5Z" fill="white"/>
-                    <circle cx="7.2" cy="4.2" r="0.55" fill="white"/>
-                    <circle cx="8.4" cy="5.2" r="0.55" fill="white"/>
-                    <circle cx="8.1" cy="6.6" r="0.55" fill="white"/>
-                    <circle cx="6.7" cy="6.6" r="0.55" fill="white"/>
-                    <circle cx="6.4" cy="5.2" r="0.55" fill="white"/>
-                  </svg>
-                  Singapore
-                </span>
-                <span class="trust-rating-pill">InvoiceNow / Peppol</span>
-              </div>
-
-              <div class="trust-divider"></div>
-
-              <!-- Malaysia -->
-              <div class="trust-badge-item">
-                <span class="badge-country-name">
-                  <svg width="20" height="14" viewBox="0 0 28 19" fill="none" class="trust-flag">
-                    <rect width="28" height="19" rx="2" fill="#FFFFFF"/>
-                    <rect y="0" width="28" height="1.36" fill="#CC0000"/>
-                    <rect y="2.71" width="28" height="1.36" fill="#CC0000"/>
-                    <rect y="5.43" width="28" height="1.36" fill="#CC0000"/>
-                    <rect y="8.14" width="28" height="1.36" fill="#CC0000"/>
-                    <rect y="10.86" width="28" height="1.36" fill="#CC0000"/>
-                    <rect y="13.57" width="28" height="1.36" fill="#CC0000"/>
-                    <rect y="16.29" width="28" height="2.71" fill="#CC0000"/>
-                    <rect width="14" height="10.86" fill="#000066"/>
-                    <path d="M6.5 2.2C5.2 2.8 4.4 4.1 4.4 5.6C4.4 7.1 5.2 8.4 6.5 9C5.3 9 4 7.8 4 6.3C4 4.8 5.3 3.6 6.5 2.2Z" fill="#FFCC00"/>
-                    <polygon points="9.5,3.8 9.9,4.8 10.9,4.4 10.3,5.3 11.2,5.9 10.1,6.2 10.4,7.3 9.5,6.6 8.6,7.3 8.9,6.2 7.8,5.9 8.7,5.3 8.1,4.4 9.1,4.8" fill="#FFCC00"/>
-                  </svg>
-                  Malaysia
-                </span>
-                <span class="trust-rating-pill">MyInvois System</span>
-              </div>
-
-              <div class="trust-divider"></div>
-
-              <!-- Europe -->
-              <div class="trust-badge-item">
-                <span class="badge-country-name">
-                  <svg width="20" height="14" viewBox="0 0 28 19" fill="none" class="trust-flag">
-                    <rect width="28" height="19" rx="2" fill="#003399"/>
-                    <g fill="#FFCC00">
-                      <circle cx="14" cy="4.2" r="0.65"/>
-                      <circle cx="17.6" cy="5.1" r="0.65"/>
-                      <circle cx="19.8" cy="7.3" r="0.65"/>
-                      <circle cx="20.6" cy="10.9" r="0.65"/>
-                      <circle cx="19.8" cy="14.5" r="0.65"/>
-                      <circle cx="17.6" cy="16.7" r="0.65"/>
-                      <circle cx="14" cy="17.6" r="0.65"/>
-                      <circle cx="10.4" cy="16.7" r="0.65"/>
-                      <circle cx="8.2" cy="14.5" r="0.65"/>
-                      <circle cx="7.4" cy="10.9" r="0.65"/>
-                      <circle cx="8.2" cy="7.3" r="0.65"/>
-                      <circle cx="10.4" cy="5.1" r="0.65"/>
-                    </g>
-                  </svg>
-                  Europe
-                </span>
-                <span class="trust-rating-pill">Peppol / EN 16931</span>
-              </div>
-
-              <div class="trust-divider"></div>
-
-              <!-- Worldwide -->
-              <div class="trust-badge-item">
-                <span class="badge-country-name">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                  Global Hub
-                </span>
-                <span class="trust-rating-pill">Worldwide Standards</span>
-              </div>
-
+            <div class="trust-strip-cta-wrap">
+              <a href="#enterprise-erp-integration" class="trust-strip-cta-link">
+                <span>Explore Our Integration Capabilities</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
             </div>
 
+          </div>
+        </section>
+
+        <!-- Section 3 (NEW): Flexible Solutions for Your Business -->
+        <section id="home-solutions" class="home-solutions-section">
+          <div class="home-solutions-container">
+            <div class="home-solutions-header">
+              <span class="badge-pill light-pill">Solutions</span>
+              <h2>Flexible Solutions for <span class="text-orange">Your Business</span></h2>
+              <p>Whether you want to automate your finance operations or connect your existing ERP to the InvoiceNow/Peppol network, AgileAP offers flexible solutions to meet your business requirements.</p>
+            </div>
+
+            <div class="home-solutions-grid">
+              <!-- Card 1: AgileAP Platform -->
+              <article class="solution-offering-card">
+                <div class="solution-card-icon orange">
+                  <iconify-icon icon="lucide:layers" width="26" height="26"></iconify-icon>
+                </div>
+                <span class="solution-card-kicker">Full AP &amp; AR Automation</span>
+                <h3>AgileAP Platform</h3>
+                <p>Automate your end-to-end Accounts Payable and Accounts Receivable processes with purchase requisitions and supplier invoices to customer invoicing, claims and approvals.</p>
+                <a href="#agileap-platform" class="solution-card-link">
+                  <span>Explore AP &amp; AR Features</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </article>
+
+              <!-- Card 2: InvoiceNow API-as-a-Service -->
+              <article class="solution-offering-card">
+                <div class="solution-card-icon blue">
+                  <iconify-icon icon="lucide:code-2" width="26" height="26"></iconify-icon>
+                </div>
+                <span class="solution-card-kicker blue">For Existing ERP &amp; Accounting Systems</span>
+                <h3>InvoiceNow API-as-a-Service</h3>
+                <p>Already have an ERP or accounting system? Use AgileAP's API-as-a-Service to send and receive e-invoices through the InvoiceNow/Peppol network and submit invoice data to IRAS to comply with GST InvoiceNow requirements, without adopting another finance platform.</p>
+                <a href="#invoicenow-api" class="solution-card-link">
+                  <span>Explore API-as-a-Service</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </article>
+            </div>
+
+            <!-- Inline AI Finance Automation Strip (Not a third card) -->
+            <div class="home-solutions-ai-line">
+              <div class="solutions-ai-line-left">
+                <span class="solutions-ai-spark"><iconify-icon icon="lucide:sparkles" width="17" height="17"></iconify-icon></span>
+                <p>Discover how AI enhances invoice processing, matching and approval workflows with AgileAP.</p>
+              </div>
+              <a href="#ai-finance-automation" class="solutions-ai-cta-link">
+                <span>Explore AI-Powered Finance Automation</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -490,7 +676,6 @@
               </svg>
             </span>
           </div>
-        </section>
 
         <!-- Product Highlights Interactive Showcase -->
         <section id="product-highlights" class="product-highlights-section">
@@ -772,7 +957,7 @@
 
           <div class="benefits-bento-container">
             <div class="benefits-header">
-              <span class="badge-pill light-pill">CORE BUSINESS ADVANTAGES</span>
+              <span class="badge-pill light-pill">Core Business Advantages</span>
               <h2><span class="text-orange">5 Ways InvoiceNow</span> Empowers Your Business</h2>
               <p>Built on the Peppol network standard for friction-free digital accounting.</p>
             </div>
@@ -882,7 +1067,7 @@
         <section id="government-funding" class="funding-grants-section">
           <div class="funding-header">
             <span class="badge-pill light-pill">
-              <span class="pill-spark"></span> GOVERNMENT GRANTS & FUNDING SUPPORT
+              <span class="pill-spark"></span> Government Grants &amp; Funding Support
             </span>
             <h2><span class="text-orange">Government Funding</span> to Ease Your Digital Transition</h2>
             <p>IRAS and IMDA provide dedicated financial support to ensure Singapore businesses adopt e-invoicing seamlessly.</p>
@@ -2224,6 +2409,44 @@
           </div>
         </section>
 
+        <!-- Section 9 (NEW): Customer Testimonials Carousel -->
+        <section id="customer-testimonials" class="testimonials-section">
+          <div class="testimonials-container">
+            <div class="testimonials-header">
+              <span class="badge-pill light-pill">Customer Testimonials</span>
+              <h2>What Our <span class="text-orange">Customers Say</span></h2>
+            </div>
+
+            <div class="testimonial-stage" aria-live="polite">
+              <button type="button" class="testimonial-nav-btn testimonial-prev-btn" id="testimonial-prev" aria-label="Previous testimonial">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </button>
+
+              <div class="testimonial-card-viewport">
+                <div class="testimonial-card" id="testimonial-active-card">
+                  <div class="testimonial-quote-mark" aria-hidden="true">“</div>
+                  <blockquote class="testimonial-quote-text" id="testimonial-quote">
+                    AgileAP transformed how our finance team handles supplier invoices and GST InvoiceNow compliance. What used to take days of manual matching and data entry is now completed in minutes with complete visibility.
+                  </blockquote>
+                  <div class="testimonial-author-block">
+                    <strong class="testimonial-author-name" id="testimonial-name">Rachel Tan</strong>
+                    <span class="testimonial-author-company" id="testimonial-company">Finance Director, Pacific Horizon Logistics Pte Ltd</span>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="testimonial-nav-btn testimonial-next-btn" id="testimonial-next" aria-label="Next testimonial">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+
+            <div class="testimonial-footer-meta">
+              <div class="testimonial-dots" id="testimonial-dots" role="tablist" aria-label="Select testimonial"></div>
+              <span class="testimonial-counter" id="testimonial-counter">01 / 04</span>
+            </div>
+          </div>
+        </section>
+
         <!-- Modern Executive CTA Banner Section -->
         <section id="cta-banner" class="cta-banner-section">
           <div class="cta-banner-container">
@@ -2480,6 +2703,886 @@
               <div class="recaptcha-legal-text">
                 <span class="rc-title">reCAPTCHA</span>
                 <span class="rc-links"><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ============================================================
+             NEW PAGE 1: AGILEAP PLATFORM (#agileap-platform)
+             ============================================================ -->
+        <section id="agileap-platform" class="sol-page-section" aria-label="AgileAP Platform">
+          <div class="sol-page-container">
+
+            <!-- 1. Hero Section -->
+            <div class="sol-hero">
+              <span class="badge-pill light-pill">AgileAP Platform</span>
+              <h1 class="sol-hero-title">Automate Your <span class="gradient-text">Accounts Payable &amp; Accounts Receivable</span></h1>
+              <p class="sol-hero-desc">
+                Manage your procure-to-pay and order-to-cash processes with AgileAP. From purchasing and invoice processing to claims, billing and approvals, bring your AP and AR operations together on one platform.
+              </p>
+              <div class="sol-hero-actions">
+                <a href="#contact" class="sol-btn-primary">
+                  <span>Request a Demo</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#pricing" class="sol-btn-secondary">View Pricing Plans</a>
+              </div>
+            </div>
+
+            <!-- 2. One Platform for Your AP & AR Operations -->
+            <div class="sol-block">
+              <div class="sol-block-header">
+                <h2 class="sol-section-title">One Platform for Your AP &amp; AR Operations</h2>
+                <p class="sol-section-sub">Unify your finance team's day-to-day workflows across both supplier payables and customer receivables.</p>
+              </div>
+
+              <div class="ap-ar-split-overview">
+                <div class="ap-ar-overview-col">
+                  <span class="ap-ar-overview-tag orange">Procure-to-Pay</span>
+                  <h3>Accounts Payable (AP)</h3>
+                  <p>Manage purchasing, supplier invoices, employee claims and payables through a connected procure-to-pay process.</p>
+                </div>
+
+                <div class="ap-ar-overview-divider" aria-hidden="true"></div>
+
+                <div class="ap-ar-overview-col">
+                  <span class="ap-ar-overview-tag blue">Order-to-Cash</span>
+                  <h3>Accounts Receivable (AR)</h3>
+                  <p>Manage customer orders, quotations, delivery orders, invoicing and credit notes through your order-to-cash process.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Accounts Payable (AP) — Editorial Split Workflow -->
+            <div class="sol-block wf-editorial-section">
+              <div class="wf-editorial-grid" id="platform-ap-workflow">
+                <div class="wf-editorial-list-col">
+                  <span class="sol-mini-label orange">Procure-to-Pay</span>
+                  <h2 class="sol-section-title wf-editorial-title">Accounts Payable (AP)</h2>
+                  <div class="wf-rail-list" id="platform-ap-steps" role="tablist" aria-label="Accounts Payable Workflow">
+                    <!-- Populated by main.ts -->
+                  </div>
+                </div>
+                <div class="wf-editorial-visual-col" id="platform-ap-detail" role="tabpanel">
+                  <!-- Populated by main.ts -->
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Accounts Receivable (AR) — Editorial Split Workflow (Mirrored) -->
+            <div class="sol-block wf-editorial-section ar-theme">
+              <div class="wf-editorial-grid reverse" id="platform-ar-workflow">
+                <div class="wf-editorial-list-col">
+                  <span class="sol-mini-label blue">Order-to-Cash</span>
+                  <h2 class="sol-section-title wf-editorial-title">Accounts Receivable (AR)</h2>
+                  <div class="wf-rail-list" id="platform-ar-steps" role="tablist" aria-label="Accounts Receivable Workflow">
+                    <!-- Populated by main.ts -->
+                  </div>
+                </div>
+                <div class="wf-editorial-visual-col" id="platform-ar-detail" role="tabpanel">
+                  <!-- Populated by main.ts -->
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Automation Across Your AP & AR Processes -->
+            <div class="sol-block">
+              <div class="sol-block-header">
+                <span class="sol-mini-label orange">Built-In Automation</span>
+                <h2 class="sol-section-title">Automation Across Your AP &amp; AR Processes</h2>
+                <p class="sol-section-sub">Reduce manual bottlenecks from invoice capture through approval and reporting.</p>
+              </div>
+
+              <div class="platform-auto-stack">
+                <!-- 5.1 Invoice Processing -->
+                <div class="platform-auto-row">
+                  <div class="platform-auto-copy">
+                    <span class="auto-step-num">01</span>
+                    <h3>Invoice Processing</h3>
+                    <p>Process incoming invoices received through InvoiceNow or manually uploaded via Batch Upload, with invoice information captured in AgileAP for further processing.</p>
+                    <a href="#ai-finance-automation" class="auto-ai-callout">
+                      <span class="auto-ai-question">Want to automate data extraction with AI-powered OCR?</span>
+                      <span class="auto-ai-cta">Explore AI-Powered Finance Automation &rarr;</span>
+                    </a>
+                  </div>
+                  <div class="platform-auto-visual">
+                    <div class="sol-screen-frame">
+                      <div class="sol-screen-bar">
+                        <span></span><span></span><span></span>
+                        <small>AgileAP • Invoice Processing</small>
+                      </div>
+                      <img src="/highlights/media__1785138033416.png" alt="AgileAP Invoice Processing Screen" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5.2 Invoice Matching -->
+                <div class="platform-auto-row reverse">
+                  <div class="platform-auto-copy">
+                    <span class="auto-step-num">02</span>
+                    <h3>Invoice Matching</h3>
+                    <p>Match supplier invoices against purchase orders and goods received records to verify invoice details before approval.</p>
+                    <a href="#ai-finance-automation" class="auto-ai-callout">
+                      <span class="auto-ai-question">Need AI-powered matching for more complex scenarios?</span>
+                      <span class="auto-ai-cta">Explore AI-Powered Finance Automation &rarr;</span>
+                    </a>
+                  </div>
+                  <div class="platform-auto-visual">
+                    <div class="sol-screen-frame">
+                      <div class="sol-screen-bar">
+                        <span></span><span></span><span></span>
+                        <small>AgileAP • Invoice Matching</small>
+                      </div>
+                      <img src="/highlights/media__1785138030897.png" alt="AgileAP Invoice Matching Screen" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5.3 Approval Workflows -->
+                <div class="platform-auto-row">
+                  <div class="platform-auto-copy">
+                    <span class="auto-step-num">03</span>
+                    <h3>Approval Workflows</h3>
+                    <p>Set up structured approval workflows based on predefined rules, allowing transactions to be routed to the appropriate approvers.</p>
+                    <a href="#ai-finance-automation" class="auto-ai-callout">
+                      <span class="auto-ai-question">Need more advanced, AI-powered approval workflows?</span>
+                      <span class="auto-ai-cta">Explore AI-Powered Finance Automation &rarr;</span>
+                    </a>
+                  </div>
+                  <div class="platform-auto-visual">
+                    <div class="sol-screen-frame">
+                      <div class="sol-screen-bar">
+                        <span></span><span></span><span></span>
+                        <small>AgileAP • Approval Workflows</small>
+                      </div>
+                      <img src="/highlights/media__1785138276091.png" alt="AgileAP Approval Workflows Screen" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5.4 Reports & Visibility -->
+                <div class="platform-auto-row reverse">
+                  <div class="platform-auto-copy">
+                    <span class="auto-step-num">04</span>
+                    <h3>Reports &amp; Visibility</h3>
+                    <p>Access transaction records, outstanding invoices, pending approvals and AP/AR reports to monitor your business processes.</p>
+                  </div>
+                  <div class="platform-auto-visual">
+                    <div class="sol-screen-frame">
+                      <div class="sol-screen-bar">
+                        <span></span><span></span><span></span>
+                        <small>AgileAP • Reports &amp; Analytics</small>
+                      </div>
+                      <img src="/highlights/media__1785138282706.png" alt="AgileAP Reports and Visibility Screen" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6 & 7: E-Invoicing & Connect with Existing Systems -->
+            <div class="sol-block">
+              <div class="sol-two-col-grid">
+                <!-- 6. E-Invoicing & GST InvoiceNow -->
+                <div class="sol-connect-card">
+                  <div class="sol-icon-badge orange"><iconify-icon icon="lucide:shield-check" width="22" height="22"></iconify-icon></div>
+                  <h3>E-Invoicing &amp; GST InvoiceNow</h3>
+                  <p>Send and receive e-invoices through the Peppol network, with GST InvoiceNow compliance support for Singapore businesses.</p>
+                  <div class="sol-connect-logos">
+                    <img src="/invoicenow-logo.png" alt="InvoiceNow" class="sol-inline-invoicenow" />
+                  </div>
+                  <a href="#invoicenow" class="sol-inline-link">
+                    <span>Learn About InvoiceNow &amp; GST InvoiceNow</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+
+                <!-- 7. Connect with Your Existing Business Systems -->
+                <div class="sol-connect-card">
+                  <div class="sol-icon-badge blue"><iconify-icon icon="lucide:plug-zap" width="22" height="22"></iconify-icon></div>
+                  <h3>Connect with Your Existing Business Systems</h3>
+                  <p>AgileAP works with your existing business systems. Whether you use an established ERP or a customised in-house system, we can explore suitable integration approaches for your business.</p>
+                  <div class="sol-method-pills">
+                    <span>API</span>
+                    <span>SFTP</span>
+                    <span>Custom RFC for SAP</span>
+                  </div>
+                  <a href="#enterprise-erp-integration" class="sol-inline-link">
+                    <span>Explore ERP Integration</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 8. Final CTA -->
+            <div class="sol-final-cta">
+              <div class="sol-final-cta-inner">
+                <h2>Ready to Automate Your AP &amp; AR Processes?</h2>
+                <p>See how AgileAP can support your purchasing, invoice processing, approvals and customer billing workflows.</p>
+                <a href="#contact" class="sol-btn-white">
+                  <span>Request a Demo</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ============================================================
+             NEW PAGE 2: ENTERPRISE ERP INTEGRATION (#enterprise-erp-integration)
+             ============================================================ -->
+        <section id="enterprise-erp-integration" class="sol-page-section" aria-label="Enterprise ERP Integration">
+          <div class="sol-page-container">
+
+            <!-- Hero Section -->
+            <div class="sol-hero">
+              <span class="badge-pill light-pill">Enterprise ERP Integration</span>
+              <h1 class="sol-hero-title">Connect Your Existing ERP to <span class="gradient-text">InvoiceNow/Peppol</span></h1>
+              <p class="sol-hero-desc">
+                Adopt InvoiceNow/Peppol and meet GST InvoiceNow requirements without replacing your existing ERP. AgileAP acts as the integration layer to connect your business system for e-invoice exchange and GST invoice data submission to IRAS.
+              </p>
+              <div class="sol-hero-actions">
+                <a href="#contact" class="sol-btn-primary">
+                  <span>Discuss Your ERP Integration</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- 1. Extend Your ERP for E-Invoicing Compliance -->
+            <div class="sol-block">
+              <div class="sol-block-header">
+                <h2 class="sol-section-title">Extend Your ERP for E-Invoicing Compliance</h2>
+                <p class="sol-section-sub">Connect your existing ERP to support Singapore's e-invoicing and GST reporting requirements through AgileAP.</p>
+              </div>
+
+              <div class="sol-three-col-grid">
+                <div class="sol-feature-card">
+                  <span class="sol-icon-badge orange"><iconify-icon icon="lucide:globe" width="22" height="22"></iconify-icon></span>
+                  <h3>InvoiceNow/Peppol</h3>
+                  <p>Send and receive e-invoices with businesses on the Peppol network.</p>
+                </div>
+                <div class="sol-feature-card">
+                  <span class="sol-icon-badge blue"><iconify-icon icon="lucide:landmark" width="22" height="22"></iconify-icon></span>
+                  <h3>GST InvoiceNow</h3>
+                  <p>Submit invoice data to IRAS to meet GST InvoiceNow requirements.</p>
+                </div>
+                <div class="sol-feature-card">
+                  <span class="sol-icon-badge green"><iconify-icon icon="lucide:workflow" width="22" height="22"></iconify-icon></span>
+                  <h3>Existing Workflows</h3>
+                  <p>Continue using your current ERP and established finance processes.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. ERP Systems -->
+            <div class="sol-block">
+              <div class="sol-block-header">
+                <h2 class="sol-section-title">ERP Systems</h2>
+                <p class="sol-section-sub">AgileAP supports integration with a range of business systems, including:</p>
+              </div>
+
+              <div class="erp-systems-grid">
+                <div class="erp-tier-card">
+                  <span class="erp-tier-label">Enterprise ERP</span>
+                  <div class="erp-tier-logos">
+                    <div class="erp-logo-tile" title="SAP">
+                      <img src="/sap-logo.png" alt="SAP" class="erp-logo-sap" />
+                      <span>SAP</span>
+                    </div>
+                    <div class="erp-logo-tile" title="Oracle">
+                      <img src="/Oracle-Logo.png" alt="Oracle" class="erp-logo-oracle" />
+                      <span>Oracle</span>
+                    </div>
+                    <div class="erp-logo-tile" title="IFS">
+                      <img src="/IFS_logo_2021.png" alt="IFS" class="erp-logo-ifs" />
+                      <span>IFS</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="erp-tier-card">
+                  <span class="erp-tier-label blue">Mid-Market ERP</span>
+                  <div class="erp-tier-logos single-centered">
+                    <div class="erp-logo-tile wide" title="Microsoft Dynamics 365 Business Central">
+                      <img src="/microsoft.webp" alt="Microsoft Dynamics 365 Business Central" class="erp-logo-ms" />
+                      <span>Microsoft Dynamics 365 Business Central</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Flexible Integration Methods + Architecture Diagram -->
+            <div class="sol-block">
+              <div class="sol-block-header">
+                <h2 class="sol-section-title">Flexible Integration Methods</h2>
+                <p class="sol-section-sub">Every organisation has different integration requirements. AgileAP supports flexible approaches to connect your existing systems:</p>
+              </div>
+
+              <div class="sol-three-col-grid">
+                <div class="sol-method-card">
+                  <div class="method-header-row">
+                    <span class="sol-icon-badge orange"><iconify-icon icon="lucide:webhook" width="22" height="22"></iconify-icon></span>
+                    <span class="method-tag">Real-Time</span>
+                  </div>
+                  <h3>API Integration</h3>
+                  <p>Connect your ERP or business applications through APIs to facilitate real-time data exchange and synchronisation.</p>
+                </div>
+
+                <div class="sol-method-card">
+                  <div class="method-header-row">
+                    <span class="sol-icon-badge blue"><iconify-icon icon="lucide:folder-lock" width="22" height="22"></iconify-icon></span>
+                    <span class="method-tag">Batch Transfers</span>
+                  </div>
+                  <h3>SFTP Integration</h3>
+                  <p>Exchange invoice data through secure file transfers, suitable for batch-based processes.</p>
+                </div>
+
+                <div class="sol-method-card">
+                  <div class="method-header-row">
+                    <span class="sol-icon-badge slate"><iconify-icon icon="lucide:cpu" width="22" height="22"></iconify-icon></span>
+                    <span class="method-tag">SAP Native</span>
+                  </div>
+                  <h3>SAP Custom RFC Integration</h3>
+                  <p>For SAP environments, we can support custom RFC integration to facilitate data exchange with AgileAP.</p>
+                </div>
+              </div>
+
+              <!-- ERP Integration Architecture Diagram -->
+              <div class="sol-arch-diagram-card">
+                <div class="arch-diagram-header">
+                  <span class="arch-kicker">Integration Architecture</span>
+                  <h4>How AgileAP Connects Your ERP to InvoiceNow &amp; IRAS</h4>
+                </div>
+
+                <div class="arch-flow-grid">
+                  <!-- Stage 1: Existing ERP -->
+                  <div class="arch-node erp-node">
+                    <div class="arch-node-icon"><iconify-icon icon="lucide:server" width="22" height="22"></iconify-icon></div>
+                    <strong>Your Existing ERP</strong>
+                    <span class="arch-node-sub">SAP · Oracle · IFS · Dynamics 365 · Custom In-House</span>
+                    <div class="arch-chip-list">
+                      <span>AP &amp; AR Ledgers</span>
+                      <span>Existing Workflows</span>
+                    </div>
+                  </div>
+
+                  <!-- Connector 1 -->
+                  <div class="arch-connector">
+                    <span class="arch-connector-label">API / SFTP / SAP RFC</span>
+                    <div class="arch-connector-line">
+                      <span></span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <span class="arch-connector-sub">Encrypted Bi-Directional Sync</span>
+                  </div>
+
+                  <!-- Stage 2: AgileAP Integration Layer -->
+                  <div class="arch-node hub-node">
+                    <img src="/logo-full.png" alt="AgileAP" class="arch-agileap-logo" />
+                    <strong>AgileAP Integration Layer</strong>
+                    <span class="arch-node-sub">IMDA-Accredited IRSP &amp; Access Point</span>
+                    <div class="arch-chip-list orange">
+                      <span>UBL / PINT Validation</span>
+                      <span>Format Mapping</span>
+                      <span>Status Tracking</span>
+                    </div>
+                  </div>
+
+                  <!-- Connector 2 -->
+                  <div class="arch-connector">
+                    <span class="arch-connector-label">Peppol AS4 &amp; GST</span>
+                    <div class="arch-connector-line">
+                      <span></span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <span class="arch-connector-sub">Automated Transmission</span>
+                  </div>
+
+                  <!-- Stage 3: External Networks -->
+                  <div class="arch-node-stack">
+                    <div class="arch-sub-node">
+                      <iconify-icon icon="lucide:network" width="18" height="18"></iconify-icon>
+                      <div>
+                        <strong>InvoiceNow / Peppol Network</strong>
+                        <span>B2B E-Invoice Exchange</span>
+                      </div>
+                    </div>
+                    <div class="arch-sub-node iras">
+                      <iconify-icon icon="lucide:landmark" width="18" height="18"></iconify-icon>
+                      <div>
+                        <strong>IRAS GST InvoiceNow</strong>
+                        <span>Automated Tax Data Filing</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Integrate Without Disrupting Your Operations -->
+              <div class="sol-callout-panel">
+                <h3>Integrate Without Disrupting Your Operations</h3>
+                <p>Whether you operate a large enterprise ERP environment or a customised finance system, AgileAP works alongside your existing infrastructure to support InvoiceNow/Peppol connectivity and GST InvoiceNow compliance.</p>
+              </div>
+            </div>
+
+            <!-- 4. Why AgileAP? -->
+            <div class="sol-block">
+              <div class="sol-block-header">
+                <h2 class="sol-section-title">Why AgileAP?</h2>
+              </div>
+
+              <div class="sol-three-col-grid">
+                <div class="sol-why-card">
+                  <span class="why-check-circle">✓</span>
+                  <h3>IMDA-Accredited IRSP</h3>
+                  <p>Work with an accredited InvoiceNow solution provider.</p>
+                </div>
+                <div class="sol-why-card">
+                  <span class="why-check-circle">✓</span>
+                  <h3>Flexible Integration</h3>
+                  <p>API and SFTP integration, with custom RFC support for SAP systems.</p>
+                </div>
+                <div class="sol-why-card">
+                  <span class="why-check-circle">✓</span>
+                  <h3>AP and AR Expertise</h3>
+                  <p>Experience supporting finance operations and e-invoicing requirements.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Final CTA -->
+            <div class="sol-final-cta">
+              <div class="sol-final-cta-inner">
+                <h2>Don't see your ERP listed?</h2>
+                <p>Your system doesn't need to be on our existing integration list. Talk to us about your requirements.</p>
+                <a href="#contact" class="sol-btn-white">
+                  <span>Discuss Your Integration Requirements</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ============================================================
+             NEW PAGE 3: INVOICENOW API-AS-A-SERVICE (#invoicenow-api)
+             ============================================================ -->
+        <section id="invoicenow-api" class="sol-page-section" aria-label="InvoiceNow API-as-a-Service">
+          <div class="sol-page-container">
+
+            <!-- Hero Section -->
+            <div class="sol-hero">
+              <span class="badge-pill light-pill">InvoiceNow API-as-a-Service</span>
+              <h1 class="sol-hero-title">Connect Your Existing System to <span class="gradient-text">InvoiceNow</span></h1>
+              <p class="sol-hero-desc">
+                Send and receive e-invoices through the Peppol network and submit GST invoice data to IRAS through AgileAP's InvoiceNow API-as-a-Service. Keep your existing ERP or accounting system without adopting another finance platform.
+              </p>
+              <div class="sol-hero-actions">
+                <a href="#contact" class="sol-btn-primary">
+                  <span>Request a Consultation</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- 1. How It Works -->
+            <div class="sol-block">
+              <div class="sol-block-header">
+                <span class="sol-mini-label orange">4-Step Integration Flow</span>
+                <h2 class="sol-section-title">How It Works</h2>
+              </div>
+
+              <div class="api-steps-grid">
+                <div class="api-step-card">
+                  <span class="api-step-badge">01</span>
+                  <h3>Connect Your System</h3>
+                  <p>Register your company on InvoiceNow through AgileAP and obtain your API credentials.</p>
+                </div>
+                <div class="api-step-card">
+                  <span class="api-step-badge">02</span>
+                  <h3>Submit Invoice Data</h3>
+                  <p>Your existing system sends invoice or credit note data to AgileAP through the API in JSON format.</p>
+                </div>
+                <div class="api-step-card">
+                  <span class="api-step-badge">03</span>
+                  <h3>AgileAP Handles the Transmission</h3>
+                  <p>AgileAP validates the document, delivers it through Peppol and submits the GST invoice data to IRAS.</p>
+                </div>
+                <div class="api-step-card">
+                  <span class="api-step-badge">04</span>
+                  <h3>Receive Status Updates</h3>
+                  <p>Your system receives webhook notifications on delivery, filing and rejection status.</p>
+                </div>
+              </div>
+
+              <!-- API-as-a-Service Architecture Diagram -->
+              <div class="sol-arch-diagram-card api-arch-card">
+                <div class="arch-diagram-header">
+                  <span class="arch-kicker">API Architecture</span>
+                  <h4>JSON REST API &amp; Real-Time Webhook Architecture</h4>
+                </div>
+
+                <div class="arch-flow-grid">
+                  <!-- Client System + JSON Preview -->
+                  <div class="arch-node erp-node">
+                    <div class="arch-node-icon"><iconify-icon icon="lucide:braces" width="22" height="22"></iconify-icon></div>
+                    <strong>Your ERP / Accounting System</strong>
+                    <span class="arch-node-sub">Send Invoice / Credit Note JSON</span>
+                    <pre class="arch-json-snippet"><code>POST /v1/invoices
+{
+  "docType": "INVOICE",
+  "peppolId": "0195:SGUEN...",
+  "gstSubmit": true
+}</code></pre>
+                  </div>
+
+                  <!-- Connector: REST API & Webhooks -->
+                  <div class="arch-connector">
+                    <span class="arch-connector-label">HTTPS JSON API</span>
+                    <div class="arch-connector-line">
+                      <span></span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <div class="arch-connector-line reverse">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                      <span></span>
+                    </div>
+                    <span class="arch-connector-sub">Webhook Status Callbacks</span>
+                  </div>
+
+                  <!-- AgileAP API Engine -->
+                  <div class="arch-node hub-node">
+                    <img src="/logo-full.png" alt="AgileAP" class="arch-agileap-logo" />
+                    <strong>AgileAP API-as-a-Service</strong>
+                    <span class="arch-node-sub">API Gateway &amp; Compliance Engine</span>
+                    <div class="arch-chip-list orange">
+                      <span>Schema Validation</span>
+                      <span>UBL XML Conversion</span>
+                      <span>Error Handling</span>
+                      <span>Sandbox Mode</span>
+                    </div>
+                  </div>
+
+                  <!-- Connector -->
+                  <div class="arch-connector">
+                    <span class="arch-connector-label">AS4 Protocol</span>
+                    <div class="arch-connector-line">
+                      <span></span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                    <span class="arch-connector-sub">Peppol Delivery &amp; IRAS Filing</span>
+                  </div>
+
+                  <!-- Destination Nodes -->
+                  <div class="arch-node-stack">
+                    <div class="arch-sub-node">
+                      <iconify-icon icon="lucide:send" width="18" height="18"></iconify-icon>
+                      <div>
+                        <strong>Peppol / InvoiceNow</strong>
+                        <span>Deliver &amp; Receive E-Invoices</span>
+                      </div>
+                    </div>
+                    <div class="arch-sub-node iras">
+                      <iconify-icon icon="lucide:file-check" width="18" height="18"></iconify-icon>
+                      <div>
+                        <strong>IRAS Portal</strong>
+                        <span>GST InvoiceNow Submission</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Key API Capabilities -->
+            <div class="sol-block">
+              <div class="sol-block-header">
+                <h2 class="sol-section-title">Key API Capabilities</h2>
+              </div>
+
+              <div class="sol-three-col-grid">
+                <div class="api-cap-card">
+                  <span class="sol-icon-badge orange"><iconify-icon icon="lucide:arrow-left-right" width="20" height="20"></iconify-icon></span>
+                  <h3>Send &amp; Receive E-Invoices</h3>
+                  <p>Exchange structured e-invoices and credit notes directly across the Peppol network.</p>
+                </div>
+                <div class="api-cap-card">
+                  <span class="sol-icon-badge blue"><iconify-icon icon="lucide:landmark" width="20" height="20"></iconify-icon></span>
+                  <h3>GST InvoiceNow Data Submission</h3>
+                  <p>Automatically transmit required GST invoice data to IRAS alongside invoice delivery.</p>
+                </div>
+                <div class="api-cap-card">
+                  <span class="sol-icon-badge green"><iconify-icon icon="lucide:bell-ring" width="20" height="20"></iconify-icon></span>
+                  <h3>Real-Time Status Notifications</h3>
+                  <p>Receive instant webhook updates on transmission, delivery, filing, and rejection events.</p>
+                </div>
+                <div class="api-cap-card">
+                  <span class="sol-icon-badge slate"><iconify-icon icon="lucide:key-round" width="20" height="20"></iconify-icon></span>
+                  <h3>Secure API Access</h3>
+                  <p>Authenticated, encrypted API credentials engineered for enterprise finance security.</p>
+                </div>
+                <div class="api-cap-card">
+                  <span class="sol-icon-badge orange"><iconify-icon icon="lucide:shield-alert" width="20" height="20"></iconify-icon></span>
+                  <h3>Document Validation &amp; Error Handling</h3>
+                  <p>Automated pre-transmission schema checks with clear error codes to prevent failed filings.</p>
+                </div>
+                <div class="api-cap-card">
+                  <span class="sol-icon-badge blue"><iconify-icon icon="lucide:flask-conical" width="20" height="20"></iconify-icon></span>
+                  <h3>Sandbox Testing</h3>
+                  <p>Dedicated test environment so your developers can validate flows prior to production go-live.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Why AgileAP? -->
+            <div class="sol-block">
+              <div class="sol-block-header">
+                <h2 class="sol-section-title">Why AgileAP?</h2>
+              </div>
+
+              <div class="sol-three-col-grid">
+                <div class="sol-why-card">
+                  <span class="why-check-circle">✓</span>
+                  <p class="why-lead-text">IMDA-accredited InvoiceNow solution provider</p>
+                </div>
+                <div class="sol-why-card">
+                  <span class="why-check-circle">✓</span>
+                  <p class="why-lead-text">One API solution for InvoiceNow/Peppol e-invoicing and GST InvoiceNow requirements</p>
+                </div>
+                <div class="sol-why-card">
+                  <span class="why-check-circle">✓</span>
+                  <p class="why-lead-text">Support for businesses retaining their existing systems</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Final CTA -->
+            <div class="sol-final-cta">
+              <div class="sol-final-cta-inner">
+                <h2>Already have an ERP in place?</h2>
+                <p>Speak to our team about integrating your existing system with AgileAP API-as-a-Service.</p>
+                <a href="#contact" class="sol-btn-white">
+                  <span>Request a Consultation</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ============================================================
+             NEW PAGE 4: AI-POWERED FINANCE AUTOMATION (#ai-finance-automation)
+             ============================================================ -->
+        <section id="ai-finance-automation" class="sol-page-section" aria-label="AI-Powered Finance Automation">
+          <div class="sol-page-container">
+
+            <!-- Hero / Intro Section -->
+            <div class="sol-hero">
+              <span class="badge-pill light-pill">AI-Powered Finance Automation</span>
+              <h1 class="sol-hero-title">AI-Powered <span class="gradient-text">Finance Automation</span></h1>
+              <p class="sol-hero-desc">
+                Modern finance operations require more than basic automation. Businesses need intelligent systems that can process information, identify discrepancies, streamline decisions and adapt to complex workflows.
+              </p>
+              <p class="sol-hero-desc secondary">
+                AgileAP brings AI capabilities into everyday finance operations, helping organisations reduce manual intervention, improve processing accuracy and manage increasingly complex business requirements.
+              </p>
+              <div class="sol-hero-actions">
+                <a href="#contact" class="sol-btn-primary">
+                  <span>Request a Demo</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Enhancing AP & AR Processes with AI -->
+            <div class="sol-block">
+              <div class="sol-block-header">
+                <span class="sol-mini-label orange">Intelligent Capabilities</span>
+                <h2 class="sol-section-title">Enhancing AP &amp; AR Processes with AI</h2>
+              </div>
+
+              <div class="platform-auto-stack">
+                <!-- 1. AI-Powered OCR -->
+                <div class="platform-auto-row">
+                  <div class="platform-auto-copy">
+                    <span class="auto-step-num">01</span>
+                    <h3>AI-Powered OCR</h3>
+                    <p>Transform invoice processing with intelligent document recognition and data extraction. Automatically capture relevant information from invoices and supporting documents, reducing manual data entry and improving processing efficiency.</p>
+                  </div>
+                  <div class="platform-auto-visual">
+                    <!-- Placeholder UI Preview (Swap with actual AgileAP OCR screenshot when ready) -->
+                    <div class="ai-mock-screen">
+                      <div class="sol-screen-bar">
+                        <span></span><span></span><span></span>
+                        <small>AgileAP • AI-Powered OCR Extraction</small>
+                      </div>
+                      <div class="ai-mock-body ocr-layout">
+                        <div class="ocr-doc-preview">
+                          <div class="ocr-doc-head">
+                            <strong>SUPPLIER INVOICE</strong>
+                            <span class="ocr-scan-tag">Scanned PDF</span>
+                          </div>
+                          <div class="ocr-doc-highlight"><span>Invoice No:</span> INV-2026-08492</div>
+                          <div class="ocr-doc-highlight"><span>Vendor:</span> Apex Industrial Supply</div>
+                          <div class="ocr-doc-highlight"><span>GST (9%):</span> SGD 1,125.00</div>
+                          <div class="ocr-doc-highlight total"><span>Total Due:</span> SGD 13,625.00</div>
+                        </div>
+                        <div class="ocr-extracted-fields">
+                          <div class="ai-pill-head"><iconify-icon icon="lucide:sparkles" width="14" height="14"></iconify-icon> Auto-Captured Fields</div>
+                          <div class="ocr-field-row"><span>Invoice #</span><strong>INV-2026-08492</strong><em>99.8%</em></div>
+                          <div class="ocr-field-row"><span>Supplier UEN</span><strong>201409821K</strong><em>99.6%</em></div>
+                          <div class="ocr-field-row"><span>Tax Amount</span><strong>SGD 1,125.00</strong><em>99.9%</em></div>
+                          <div class="ocr-field-row"><span>Grand Total</span><strong>SGD 13,625.00</strong><em>99.9%</em></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. AI-Powered 3-Way Matching -->
+                <div class="platform-auto-row reverse">
+                  <div class="platform-auto-copy">
+                    <span class="auto-step-num">02</span>
+                    <h3>AI-Powered 3-Way Matching</h3>
+                    <p>Go beyond conventional invoice matching. Leverage AI to compare invoices, purchase orders and goods receipts, identify discrepancies and support the handling of exceptions across complex matching scenarios.</p>
+                  </div>
+                  <div class="platform-auto-visual">
+                    <!-- Placeholder UI Preview (Swap with actual AgileAP 3-Way Matching screenshot when ready) -->
+                    <div class="ai-mock-screen">
+                      <div class="sol-screen-bar">
+                        <span></span><span></span><span></span>
+                        <small>AgileAP • AI 3-Way Matching Engine</small>
+                      </div>
+                      <div class="ai-mock-body match-layout">
+                        <div class="match-docs-trio">
+                          <div class="match-doc-box">
+                            <span class="match-doc-label">Purchase Order</span>
+                            <strong>PO-44108</strong>
+                            <small>Qty: 50 • SGD 12,500</small>
+                          </div>
+                          <div class="match-doc-box">
+                            <span class="match-doc-label">Goods Receipt</span>
+                            <strong>GRN-9021</strong>
+                            <small>Qty: 50 • Verified</small>
+                          </div>
+                          <div class="match-doc-box">
+                            <span class="match-doc-label">Supplier Invoice</span>
+                            <strong>INV-08492</strong>
+                            <small>Qty: 50 • SGD 12,500</small>
+                          </div>
+                        </div>
+                        <div class="match-status-bar success">
+                          <iconify-icon icon="lucide:check-circle-2" width="16" height="16"></iconify-icon>
+                          <span>3-Way Match Verified — 0 line discrepancies detected</span>
+                        </div>
+                        <div class="match-status-bar alert">
+                          <iconify-icon icon="lucide:alert-triangle" width="16" height="16"></iconify-icon>
+                          <span>Exception Handler: Auto-flags partial deliveries &amp; price variances</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. AI Assistant -->
+                <div class="platform-auto-row">
+                  <div class="platform-auto-copy">
+                    <span class="auto-step-num">03</span>
+                    <h3>AI Assistant</h3>
+                    <p>Make information more accessible with an AI-powered assistant. Interact through natural language to retrieve information, ask questions and receive assistance within your finance workflows.</p>
+                  </div>
+                  <div class="platform-auto-visual">
+                    <!-- Placeholder UI Preview (Swap with actual AgileAP AI Assistant screenshot when ready) -->
+                    <div class="ai-mock-screen">
+                      <div class="sol-screen-bar">
+                        <span></span><span></span><span></span>
+                        <small>AgileAP • Finance AI Assistant</small>
+                      </div>
+                      <div class="ai-mock-body chat-layout">
+                        <div class="ai-chat-bubble user">
+                          Show me all pending supplier invoices above SGD 10,000 awaiting approval this week.
+                        </div>
+                        <div class="ai-chat-bubble assistant">
+                          <div class="ai-chat-meta"><iconify-icon icon="lucide:sparkles" width="13" height="13"></iconify-icon> AgileAP Assistant</div>
+                          <p>Found <strong>3 pending invoices</strong> totaling <strong>SGD 48,920.00</strong>:</p>
+                          <ul>
+                            <li><span>INV-08492 · Apex Industrial</span><strong>SGD 13,625.00</strong></li>
+                            <li><span>INV-08510 · Marina Tech Pte Ltd</span><strong>SGD 21,400.00</strong></li>
+                            <li><span>INV-08519 · Sentosa Logistics</span><strong>SGD 13,895.00</strong></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. Intelligent Approval Workflows -->
+                <div class="platform-auto-row reverse">
+                  <div class="platform-auto-copy">
+                    <span class="auto-step-num">04</span>
+                    <h3>Intelligent Approval Workflows</h3>
+                    <p>Adapt approval processes to your organisation's requirements.</p>
+                    <p>For straightforward approval structures, AgileAP provides ready-to-use approval workflows. For more complex business requirements, AI-powered workflow capabilities help support more sophisticated approval rules and processes.</p>
+                  </div>
+                  <div class="platform-auto-visual">
+                    <!-- Placeholder UI Preview (Swap with actual AgileAP Approval Workflows screenshot when ready) -->
+                    <div class="ai-mock-screen">
+                      <div class="sol-screen-bar">
+                        <span></span><span></span><span></span>
+                        <small>AgileAP • Intelligent Approval Routing</small>
+                      </div>
+                      <div class="ai-mock-body approval-layout">
+                        <div class="approval-node done">
+                          <span class="app-dot">✓</span>
+                          <div><strong>Document Submitted</strong><small>Amount: SGD 21,400 • Cost Center: Operations</small></div>
+                        </div>
+                        <div class="approval-connector"></div>
+                        <div class="approval-node active">
+                          <span class="app-dot ai"><iconify-icon icon="lucide:sparkles" width="12" height="12"></iconify-icon></span>
+                          <div><strong>AI Rule Evaluation</strong><small>Exceeds Tier 1 threshold → Route to Dept Head &amp; Finance Director</small></div>
+                        </div>
+                        <div class="approval-connector"></div>
+                        <div class="approval-node pending">
+                          <span class="app-dot">2</span>
+                          <div><strong>Multi-Tier Sign-Off</strong><small>Parallel approval with SLA reminder</small></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Agentic AI – The Next Evolution of Finance Automation -->
+            <div class="sol-block">
+              <div class="agentic-ai-spotlight">
+                <div class="agentic-ai-badge">
+                  <iconify-icon icon="lucide:cpu" width="15" height="15"></iconify-icon>
+                  <span>05 · Future Vision</span>
+                </div>
+                <h2>Agentic AI – The Next Evolution of Finance Automation</h2>
+                <p>Moving beyond task-based automation, AgileAP is exploring agentic capabilities designed to enable more intelligent, goal-oriented interactions across finance workflows.</p>
+                <p>Our ongoing development in this area reflects our commitment to bringing the next generation of AI-driven automation to business operations.</p>
+              </div>
+            </div>
+
+            <!-- Final CTA -->
+            <div class="sol-final-cta">
+              <div class="sol-final-cta-inner">
+                <h2>Make Your Finance Operations Work Smarter</h2>
+                <p>Discover how AgileAP combines workflow automation and AI to help your organisation operate more efficiently.</p>
+                <a href="#contact" class="sol-btn-white">
+                  <span>Request a Demo</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
               </div>
             </div>
 

@@ -1,6 +1,7 @@
 import './style.css';
 import './reg.css';
 import './contact.css';
+import './revision.css';
 import { Benefits3D } from './benefits-3d';
 import { initAnimations } from './animations';
 import gsap from 'gsap';
@@ -950,18 +951,45 @@ window.addEventListener('DOMContentLoaded', () => {
       const hash = href.substring(hashIndex);
 
       // Standalone Tab Page Routes switch page mode cleanly
-      const tabRoutes = ['#pricing', '#invoicenow', '#news', '#foc-package', '#faq', '#contact', '#contact-us', '#register', '#terms', '#privacy', '#home'];
+      const tabRoutes = [
+        '#pricing',
+        '#invoicenow',
+        '#news',
+        '#foc-package',
+        '#faq',
+        '#contact',
+        '#contact-us',
+        '#register',
+        '#terms',
+        '#privacy',
+        '#home',
+        '#agileap-platform',
+        '#enterprise-erp-integration',
+        '#invoicenow-api',
+        '#ai-finance-automation'
+      ];
       if (tabRoutes.includes(hash)) {
         e.preventDefault();
         window.location.hash = hash;
         window.scrollTo(0, 0);
+
+        // Close any open nav dropdowns
+        document.querySelectorAll('.nav-dropdown.open').forEach(dd => {
+          dd.classList.remove('open');
+          dd.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+        });
 
         // Close mobile dropdown if open
         const navLinksEl = document.getElementById('main-nav');
         const toggleBtn = document.getElementById('mobile-menu-toggle');
         if (navLinksEl && navLinksEl.classList.contains('mobile-open')) {
           navLinksEl.classList.remove('mobile-open');
-          if (toggleBtn) toggleBtn.classList.remove('active');
+          document.body.classList.remove('mobile-nav-open');
+          if (toggleBtn) {
+            toggleBtn.classList.remove('active');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleBtn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>`;
+          }
         }
         return;
       }
@@ -1286,15 +1314,21 @@ window.addEventListener('DOMContentLoaded', () => {
         'page-mode-register',
         'page-mode-terms',
         'page-mode-privacy',
+        'page-mode-platform',
+        'page-mode-erp',
+        'page-mode-api',
+        'page-mode-ai',
         'news-page-mode'
       );
     };
 
     const setActiveNavLink = (targetHref: string) => {
+      document.querySelectorAll('.nav-dropdown').forEach(dd => dd.classList.remove('has-active'));
       navLinks.forEach(link => {
         const href = link.getAttribute('href');
         if (href === targetHref || (targetHref === '#news' && href === '#news-hub')) {
           link.classList.add('active');
+          link.closest('.nav-dropdown')?.classList.add('has-active');
         } else {
           link.classList.remove('active');
         }
@@ -1309,6 +1343,22 @@ window.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('page-mode-pricing');
         window.scrollTo(0, 0);
         setActiveNavLink('#pricing');
+      } else if (hash === '#agileap-platform') {
+        document.body.classList.add('page-mode-platform');
+        window.scrollTo(0, 0);
+        setActiveNavLink('#agileap-platform');
+      } else if (hash === '#enterprise-erp-integration') {
+        document.body.classList.add('page-mode-erp');
+        window.scrollTo(0, 0);
+        setActiveNavLink('#enterprise-erp-integration');
+      } else if (hash === '#invoicenow-api') {
+        document.body.classList.add('page-mode-api');
+        window.scrollTo(0, 0);
+        setActiveNavLink('#invoicenow-api');
+      } else if (hash === '#ai-finance-automation') {
+        document.body.classList.add('page-mode-ai');
+        window.scrollTo(0, 0);
+        setActiveNavLink('#ai-finance-automation');
       } else if (hash === '#invoicenow') {
         document.body.classList.add('page-mode-invoicenow');
         window.scrollTo(0, 0);
@@ -1581,6 +1631,248 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // Navigation Bar Dropdown Controller (Desktop click/keyboard & Mobile accordion)
+  const initNavDropdowns = () => {
+    const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('.nav-dropdown'));
+    if (!dropdowns.length) return;
+
+    const closeAll = (except?: HTMLElement) => {
+      dropdowns.forEach(dd => {
+        if (dd !== except) {
+          dd.classList.remove('open');
+          dd.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+    };
+
+    dropdowns.forEach(dd => {
+      const trigger = dd.querySelector<HTMLButtonElement>('.nav-dropdown-trigger');
+      if (!trigger) return;
+
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const willOpen = !dd.classList.contains('open');
+        closeAll(dd);
+        dd.classList.toggle('open', willOpen);
+        trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!(e.target as HTMLElement).closest('.nav-dropdown')) {
+        closeAll();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAll();
+    });
+  };
+
+  // Homepage Section 9: Customer Testimonials Carousel (Single slide, manual arrows)
+  const initTestimonialsCarousel = () => {
+    const quoteEl = document.getElementById('testimonial-quote');
+    const nameEl = document.getElementById('testimonial-name');
+    const companyEl = document.getElementById('testimonial-company');
+    const cardEl = document.getElementById('testimonial-active-card');
+    const prevBtn = document.getElementById('testimonial-prev');
+    const nextBtn = document.getElementById('testimonial-next');
+    const dotsEl = document.getElementById('testimonial-dots');
+    const counterEl = document.getElementById('testimonial-counter');
+
+    if (!quoteEl || !nameEl || !companyEl || !cardEl || !prevBtn || !nextBtn) return;
+
+    // Placeholder customer testimonials — swap with approved customer quotes when ready
+    const testimonials = [
+      {
+        quote: "AgileAP transformed how our finance team handles supplier invoices and GST InvoiceNow compliance. What used to take days of manual matching and data entry is now completed in minutes with complete visibility.",
+        name: "Rachel Tan",
+        company: "Finance Director, Pacific Horizon Logistics Pte Ltd"
+      },
+      {
+        quote: "We wanted to comply with Singapore's GST InvoiceNow requirements without replacing our existing SAP environment. AgileAP's ERP integration layer connected cleanly with zero disruption to our established workflows.",
+        name: "Kenneth Lim",
+        company: "Head of Enterprise IT, Meridian Industrial Holdings"
+      },
+      {
+        quote: "Bringing both Accounts Payable and Accounts Receivable onto one platform gave our management real-time cash flow visibility. Automated approval routing eliminated bottlenecks across all departments.",
+        name: "Sharon Ng",
+        company: "Financial Controller, Summit Precision Engineering"
+      },
+      {
+        quote: "Integrating AgileAP's InvoiceNow API-as-a-Service took a fraction of the time we expected. Real-time webhook status updates for Peppol delivery and IRAS filing give our operations team total confidence.",
+        name: "David Koh",
+        company: "VP of Engineering, Straits Commerce Group"
+      }
+    ];
+
+    let currentIdx = 0;
+
+    const renderDots = () => {
+      if (!dotsEl) return;
+      dotsEl.innerHTML = testimonials
+        .map((_, idx) => `<button type="button" class="testimonial-dot ${idx === currentIdx ? 'active' : ''}" data-t-idx="${idx}" aria-label="View testimonial ${idx + 1}" aria-selected="${idx === currentIdx}"></button>`)
+        .join('');
+
+      dotsEl.querySelectorAll<HTMLButtonElement>('.testimonial-dot').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.dataset.tIdx);
+          if (!Number.isNaN(target) && target !== currentIdx) {
+            goTo(target);
+          }
+        });
+      });
+    };
+
+    const updateContent = () => {
+      const item = testimonials[currentIdx];
+      quoteEl.textContent = item.quote;
+      nameEl.textContent = item.name;
+      companyEl.textContent = item.company;
+      if (counterEl) {
+        const cur = String(currentIdx + 1).padStart(2, '0');
+        const tot = String(testimonials.length).padStart(2, '0');
+        counterEl.textContent = `${cur} / ${tot}`;
+      }
+      renderDots();
+    };
+
+    const goTo = (nextIdx: number) => {
+      cardEl.classList.add('switching');
+      setTimeout(() => {
+        currentIdx = (nextIdx + testimonials.length) % testimonials.length;
+        updateContent();
+        cardEl.classList.remove('switching');
+      }, 170);
+    };
+
+    prevBtn.addEventListener('click', () => goTo(currentIdx - 1));
+    nextBtn.addEventListener('click', () => goTo(currentIdx + 1));
+
+    updateContent();
+  };
+
+  // New Page 1 (AgileAP Platform): Interactive AP & AR Visual Workflows
+  const initPlatformWorkflows = () => {
+    interface WorkflowModule {
+      id: string;
+      name: string;
+      description: string;
+      imagePath: string;
+    }
+
+    const platformApModules: WorkflowModule[] = apItems.map(item => ({
+      id: item.id,
+      name: item.name,
+      description: item.description,
+      imagePath: item.imagePath
+    }));
+
+    const platformArModules: WorkflowModule[] = [
+      {
+        id: "quotations-orders",
+        name: "Quotations & Customer Orders",
+        description: "Generate professional quotations and convert approved customer orders seamlessly into downstream fulfillment and billing records without manual re-entry.",
+        imagePath: "/highlights/media__1785138276091.png"
+      },
+      {
+        id: "delivery-orders",
+        name: "Delivery Orders",
+        description: "Create and track customer delivery orders directly from sales orders, ensuring accurate fulfillment records prior to customer invoicing.",
+        imagePath: "/highlights/media__1785138030897.png"
+      },
+      {
+        id: "ar-invoices",
+        name: "Invoices",
+        description: "Create and dispatch professional e-invoices via InvoiceNow/Peppol or email, automate recurring billing cycles, and track invoice statuses in real time.",
+        imagePath: "/highlights/media__1785138033416.png"
+      },
+      {
+        id: "credit-notes",
+        name: "Credit Notes",
+        description: "Issue and transmit structured credit notes linked directly to original customer invoices, keeping adjustments compliant with GST InvoiceNow reporting.",
+        imagePath: "/highlights/media__1785138038411.png"
+      },
+      {
+        id: "ar-customers",
+        name: "Customers",
+        description: "Manage customer profiles, track outstanding balances, set credit limits, and connect trading partners on the Peppol/InvoiceNow network.",
+        imagePath: "/highlights/media__1785138289974.png"
+      },
+      {
+        id: "collections-recon",
+        name: "Collections & Reconciliation",
+        description: "Automate payment follow-up reminders and instantly match received customer payments against open invoices for faster cash collection.",
+        imagePath: "/highlights/media__1785138019990.png"
+      }
+    ];
+
+    const mountWorkflow = (
+      stepsContainerId: string,
+      detailContainerId: string,
+      modules: WorkflowModule[]
+    ) => {
+      const stepsEl = document.getElementById(stepsContainerId);
+      const detailEl = document.getElementById(detailContainerId);
+      if (!stepsEl || !detailEl || !modules.length) return;
+
+      let activeIdx = 0;
+
+      const render = () => {
+        stepsEl.innerHTML = modules
+          .map((mod, idx) => {
+            const num = String(idx + 1).padStart(2, '0');
+            const isActive = idx === activeIdx;
+            return `
+              <div class="wf-rail-item ${isActive ? 'active' : ''}">
+                <button type="button" class="wf-rail-trigger" data-wf-idx="${idx}" role="tab" aria-selected="${isActive}">
+                  <span class="wf-rail-num">${num}</span>
+                  <span class="wf-rail-title">${mod.name}</span>
+                  <span class="wf-rail-plus" aria-hidden="true">${isActive ? '−' : '+'}</span>
+                </button>
+                <div class="wf-rail-panel">
+                  <p>${mod.description}</p>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        const activeMod = modules[activeIdx];
+        const stepNum = String(activeIdx + 1).padStart(2, '0');
+
+        detailEl.innerHTML = `
+          <div class="wf-editorial-stage">
+            <img src="${activeMod.imagePath}" alt="AgileAP ${activeMod.name} Screen" class="wf-editorial-img" />
+            <div class="wf-editorial-caption">
+              <span class="wf-cap-num">${stepNum}</span>
+              <span class="wf-cap-name">${activeMod.name}</span>
+            </div>
+          </div>
+        `;
+
+        stepsEl.querySelectorAll<HTMLButtonElement>('.wf-rail-trigger').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const nextIdx = Number(btn.dataset.wfIdx) || 0;
+            if (nextIdx !== activeIdx) {
+              activeIdx = nextIdx;
+              render();
+            }
+          });
+        });
+      };
+
+      render();
+    };
+
+    mountWorkflow('platform-ap-steps', 'platform-ap-detail', platformApModules);
+    mountWorkflow('platform-ar-steps', 'platform-ar-detail', platformArModules);
+  };
+
+  initNavDropdowns();
+  initTestimonialsCarousel();
+  initPlatformWorkflows();
   initPageRouter();
   initLegalLinks();
   initContactForm();
